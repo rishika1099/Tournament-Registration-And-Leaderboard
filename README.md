@@ -19,6 +19,22 @@ flowchart TD
     N2 --> N7["Recheck minimum age"] --> N8["Hold ineligible players"]
 ```
 
+## How Java works in this app
+
+[App.java](src/main/java/App.java) implements the data structures and exports methods with `@JSExport`. The [Maven build](pom.xml) uses TeaVM to compile Java bytecode into [engine.js](docs/engine.js). The [browser interface](docs/app.js) imports that module as `api`, so visitors can run the Java logic without installing a JVM.
+
+**Update a score and watch the ranks change**
+
+1. The interface sends the player name and new score to `api.score()`. Java validates the input and updates the player record.
+2. When the interface requests `state()`, Java groups eligible players by score in a descending `TreeMap`. Players below the age limit are marked as on hold.
+3. Java advances the rank by the size of each group. Two players tied for second occupy two places, so the next player ranks fourth.
+
+From [App.java](src/main/java/App.java#L59)
+
+```java
+rank+=groups.get(key).size();
+```
+
 ## Using the app
 
 Clear the roster or try the six sample players. Edit a score and watch ranks update. Players tied for second place share rank 2 and the next rank is 4. A Java TreeMap groups scores in descending order, then lists tied players alphabetically.
