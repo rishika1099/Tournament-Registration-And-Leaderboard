@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MatchBoard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 3h12v6a6 6 0 0 1-12 0z M6 5H2v3q0 4 5 4m11-7h4v3q0 4-5 4m-5 3v6m-5 0h10"
+            /></svg
+          >MatchBoard
+        </div>
+        <button id="export">Export rankings ↓</button>
+      </div>
+    </header>
+    <main>
+      <section class="banner">
+        <div>
+          <span class="kicker">TOURNAMENT DESK</span>
+          <h1>Live standings</h1>
+          <p>Track scores and manage eligibility for one local tournament.</p>
+        </div>
+        <div class="numbers">
+          <div><small>Eligible</small><strong id="eligible"></strong></div>
+          <div><small>Top score</small><strong id="top"></strong></div>
+          <div><small>On hold</small><strong id="hold"></strong></div>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="card">
+          <div class="row">
+            <h2>Leaderboard</h2>
+            <button id="start">Clear roster</button>
+          </div>
+          <input
+            id="search"
+            aria-label="Find a player"
+            placeholder="Find a player"
+          />
+          <div class="board heading">
+            <span>Rank</span><span>Player</span><span>Points</span><span></span>
+          </div>
+          <div id="board"></div>
+          <p>
+            <small>Ties share a rank. Players on hold keep their scores.</small>
+          </p>
+        </section>
+        <aside class="stack">
+          <form class="card stack" id="join">
+            <h2>Register player</h2>
+            <label
+              >Nickname<input
+                id="name"
+                required
+                maxlength="45"
+                placeholder="Player name"
+            /></label>
+            <div class="row">
+              <label
+                >Age<input
+                  id="age"
+                  type="number"
+                  required
+                  min="0"
+                  max="120"
+                  placeholder="Years"
+              /></label>
+              <label
+                >Points<input
+                  type="number"
+                  id="points"
+                  required
+                  min="0"
+                  max="99999"
+                  value="0"
+              /></label>
+            </div>
+            <button class="primary">Add player</button
+            ><small id="problem" role="alert"></small>
+          </form>
+          <form id="rule" class="card stack">
+            <h2>Eligibility</h2>
+            <label
+              >Minimum age<input
+                type="number"
+                id="limit"
+                required
+                min="0"
+                max="120" /></label
+            ><button>Apply age rule</button
+            ><small>Changing the rule rechecks everyone on the roster.</small>
+          </form>
+        </aside>
+      </div>
+      <dialog id="modal">
+        <form id="edit" class="stack">
+          <h2 id="editing"></h2>
+          <label
+            >New points<input
+              required
+              type="number"
+              min="0"
+              max="99999"
+              id="newscore" /></label
+          ><button class="primary">Save score</button>
+          <div class="row">
+            <button type="button" id="cancel">Cancel</button
+            ><button type="button" id="remove">Remove player</button>
+          </div>
+        </form>
+      </dialog>
+      <footer>
+        <span>Saved in this browser only. Use nicknames for privacy.</span
+        ><button id="reset">Restore sample</button
+        ><a
+          href="https://github.com/rishika1099/Tournament-Registration-And-Leaderboard"
+          >Source code ↗</a
+        >
+      </footer>
+    </main>
+    <div id="notice" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

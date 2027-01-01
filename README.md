@@ -1,0 +1,26 @@
+# MatchBoard
+
+Register players, check age eligibility, update scores and export tournament standings.
+
+**[Open the live app](https://rishika1099.github.io/Tournament-Registration-And-Leaderboard/)** | [Java source](src/main/java/App.java) | [Tests](src/test/java/AppTest.java)
+
+![MatchBoard sample session](preview.png)
+
+## Using the app
+
+Clear the roster or try the six sample players. Edit a score and watch ranks update. Players tied for second place share rank 2 and the next rank is 4. A Java TreeMap groups scores in descending order, then lists tied players alphabetically.
+
+Registration rejects duplicate names and ages below the minimum. Raising the minimum moves existing players to Hold without deleting scores. Lower it to reinstate them. Search filters the display while CSV export includes the entire roster. Records stay in local storage. Use nicknames and sample ages.
+
+## Development
+
+The Java logic runs in the browser. Maven compiles it to an ES module with [TeaVM](https://teavm.org/). The interface uses native browser APIs. This is a single-device demonstration with no backend or multi-user sync.
+
+Use JDK 21 and Maven 3.9 or newer from the repository root.
+
+\`\`\`sh
+mvn clean package
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+\`\`\`
+
+Open [localhost](http://127.0.0.1:8000/). Run \`mvn test\` for the Java unit tests. Rebuild and commit \`docs/engine.js\` after editing Java. GitHub Pages serves \`docs/\` from \`main\`.

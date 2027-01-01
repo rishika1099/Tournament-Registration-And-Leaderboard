@@ -1,0 +1,384 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f8f6ef;
+  --card: #fffefa;
+  --ink: #302721;
+  --border: #e6dfd4;
+  --muted: #706558;
+  --accent: #854022;
+  --soft: #f2e9dc;
+  --button: white;
+}
+body {
+  margin: 0 auto;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.wrap,
+main {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+.row,
+.wrap,
+.actions,
+.brand,
+.numbers,
+.searchbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wrap {
+  min-height: 76px;
+}
+.brand {
+  font-weight: 780;
+  font-size: 23px;
+  letter-spacing: -0.9px;
+  gap: 10px;
+}
+.brand svg {
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  color: var(--button);
+  padding: 7px;
+  border-radius: 12px;
+}
+.actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+main {
+  padding: 32px 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(35px, 4vw, 53px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+h3 {
+  font-size: 16px;
+  letter-spacing: -0.25px;
+}
+p,
+small,
+footer {
+  color: var(--muted);
+}
+p {
+  margin-top: 6px;
+}
+small {
+  font-size: 13px;
+}
+button,
+input,
+select,
+.btn {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--card);
+  min-width: 0;
+}
+input,
+select {
+  width: 100%;
+  margin-top: 5px;
+  font-weight: 400;
+}
+input[type="range"] {
+  padding: 0;
+  accent-color: var(--accent);
+}
+button,
+.btn,
+a {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+button:hover,
+.btn:hover {
+  filter: brightness(0.94);
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+.btn:focus-within {
+  outline: 3px solid #649de5;
+}
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--button);
+}
+.subtle {
+  background: var(--soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 23px;
+  min-width: 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(335px, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 25px;
+}
+.listitem {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.stack {
+  display: grid;
+  gap: 15px;
+}
+.full {
+  width: 100%;
+}
+.top {
+  margin-bottom: 26px;
+}
+.badge {
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 30px;
+  display: inline-block;
+  font-weight: 650;
+}
+footer {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 24px 0;
+  font-size: 13px;
+}
+footer a {
+  white-space: nowrap;
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--card);
+  padding: 13px 20px;
+  z-index: 20;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px #0002;
+  max-width: 90%;
+  width: max-content;
+}
+dialog {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px;
+  width: min(420px, 95%);
+}
+dialog::backdrop {
+  background: #1117;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 850px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .top {
+    flex-wrap: wrap;
+  }
+  .wrap {
+    min-height: 65px;
+  }
+  .card {
+    padding: 17px;
+  }
+  .wrap button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand svg {
+    width: 33px;
+    height: 33px;
+  }
+  main {
+    padding: 24px 0;
+  }
+  .wrap,
+  .row {
+    gap: 8px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
+
+:root {
+  --bg: #f3f6fa;
+  --card: white;
+  --ink: #14243d;
+  --muted: #5a677d;
+  --border: #dce3ec;
+  --accent: #284ccc;
+  --soft: #edf2ff;
+}
+.banner {
+  background:
+    repeating-linear-gradient(118deg, transparent 0 45px, #ffffff09 46px 48px),
+    linear-gradient(115deg, #112446, #2246ad);
+  color: white;
+  padding: 34px 32px;
+  border-radius: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.kicker {
+  color: #c3f783;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  font-weight: 750;
+}
+.banner p,
+.banner small {
+  color: #d7e4ff;
+}
+.banner h1 {
+  margin-top: 7px;
+}
+.numbers {
+  gap: 30px;
+}
+.numbers strong {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.board {
+  display: grid;
+  grid-template-columns: 60px 1fr 75px 57px;
+  gap: 9px;
+  align-items: center;
+}
+.heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 20px;
+}
+.board strong {
+  font-size: 18px;
+}
+.board b {
+  overflow-wrap: anywhere;
+}
+.board small {
+  display: block;
+}
+.board button {
+  padding: 7px;
+}
+.rank {
+  font-weight: 700;
+  border-radius: 10px;
+  text-align: center;
+  width: 38px;
+  padding: 7px 0;
+  background: var(--soft);
+}
+.first {
+  background: #fbe294;
+  color: #564008;
+}
+#search {
+  margin-top: 17px;
+}
+#problem {
+  color: #ab243a;
+}
+#problem:empty {
+  display: none;
+}
+#editing {
+  overflow-wrap: anywhere;
+}
+#remove {
+  color: #ab243a;
+}
+@media (max-width: 620px) {
+  .banner {
+    padding: 22px;
+  }
+  .numbers {
+    width: 100%;
+  }
+  .board {
+    grid-template-columns: 40px 1fr 54px 44px;
+    gap: 6px;
+  }
+  .board button {
+    font-size: 12px;
+  }
+  .wrap button {
+    font-size: 12px;
+  }
+}
