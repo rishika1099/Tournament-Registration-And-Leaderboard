@@ -1,5 +1,9 @@
 # MatchBoard
 
+**Subject**  Java Programming
+
+**Concepts**  TreeMap ranking, tied scores, input validation and exception handling
+
 Register players, check age eligibility, update scores and export tournament standings.
 
 **[Open the live app](https://rishika1099.github.io/Tournament-Registration-And-Leaderboard/)** | [Java source](src/main/java/App.java) | [Tests](src/test/java/AppTest.java)
