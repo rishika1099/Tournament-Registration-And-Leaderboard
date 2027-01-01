@@ -10,6 +10,15 @@ Register players, check age eligibility, update scores and export tournament sta
 
 ![MatchBoard sample session](preview.png)
 
+## Workflow and architecture
+
+```mermaid
+flowchart TD
+    N0["Player registration"] --> N1["Check age and duplicate names"] --> N2["Eligible roster"] --> N3["Update scores"] --> N4["Group by descending score in TreeMap"] --> N5["Share ranks and sort ties by name"]
+    N1 --> N6["Reject invalid entries"]
+    N2 --> N7["Recheck minimum age"] --> N8["Hold ineligible players"]
+```
+
 ## Using the app
 
 Clear the roster or try the six sample players. Edit a score and watch ranks update. Players tied for second place share rank 2 and the next rank is 4. A Java TreeMap groups scores in descending order, then lists tied players alphabetically.
